@@ -1,0 +1,25 @@
+name: Publier une version
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Créer la release avec les fichiers Velopack
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Charterhouse ${{ github.ref_name }}
+          body_path: dist/${{ github.ref_name }}/NOTES.md
+          prerelease: ${{ startsWith(github.ref_name, 'v0.') }}
+          files: |
+            dist/${{ github.ref_name }}/*.exe
+            dist/${{ github.ref_name }}/*.nupkg
+            dist/${{ github.ref_name }}/RELEASES
+            dist/${{ github.ref_name }}/*.json
