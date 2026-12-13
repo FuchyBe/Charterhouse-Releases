@@ -39,7 +39,8 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Charterhouse ${{ steps.v.outputs.tag }}
           body_path: dist/${{ steps.v.outputs.tag }}/NOTES.md
-          prerelease: ${{ startsWith(steps.v.outputs.tag, 'v0.') }}
+          prerelease: false
+          make_latest: true
           files: |
             dist/${{ steps.v.outputs.tag }}/*.exe
             dist/${{ steps.v.outputs.tag }}/*.nupkg
