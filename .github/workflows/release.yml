@@ -3,6 +3,11 @@ name: Publier une version
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version à publier (dossier dist/, ex. v0.2.0)"
+        required: true
 
 permissions:
   contents: write
@@ -12,14 +17,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Version
+        id: v
+        run: echo "tag=${{ github.event.inputs.version || github.ref_name }}" >> "$GITHUB_OUTPUT"
       - name: Créer la release avec les fichiers Velopack
         uses: softprops/action-gh-release@v2
         with:
-          name: Charterhouse ${{ github.ref_name }}
-          body_path: dist/${{ github.ref_name }}/NOTES.md
+          tag_name: ${{ steps.v.outputs.tag }}
+          name: Charterhouse ${{ steps.v.outputs.tag }}
+          body_path: dist/${{ steps.v.outputs.tag }}/NOTES.md
           prerelease: ${{ startsWith(github.ref_name, 'v0.') }}
           files: |
-            dist/${{ github.ref_name }}/*.exe
-            dist/${{ github.ref_name }}/*.nupkg
-            dist/${{ github.ref_name }}/RELEASES
-            dist/${{ github.ref_name }}/*.json
+            dist/${{ steps.v.outputs.tag }}/*.exe
+            dist/${{ steps.v.outputs.tag }}/*.nupkg
+            dist/${{ steps.v.outputs.tag }}/RELEASES
+            dist/${{ steps.v.outputs.tag }}/*.json
