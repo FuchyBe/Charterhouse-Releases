@@ -1,8 +1,11 @@
 name: Publier une version
 
+# Une version est publiée quand ses notes (dist/vX.Y.Z/NOTES.md) arrivent sur main,
+# ou à la main depuis l'onglet Actions.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths: ["dist/*/NOTES.md"]
   workflow_dispatch:
     inputs:
       version:
@@ -17,13 +20,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: Version
         id: v
-        run: echo "tag=${{ github.event.inputs.version || github.ref_name }}" >> "$GITHUB_OUTPUT"
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            tag="${{ github.event.inputs.version }}"
+          else
+            tag=$(git diff --name-only HEAD^ HEAD | grep -E '^dist/[^/]+/NOTES.md$' | head -1 | cut -d/ -f2)
+          fi
+          test -n "$tag" && test -d "dist/$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - name: Créer la release avec les fichiers Velopack
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.v.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           name: Charterhouse ${{ steps.v.outputs.tag }}
           body_path: dist/${{ steps.v.outputs.tag }}/NOTES.md
           prerelease: ${{ startsWith(steps.v.outputs.tag, 'v0.') }}

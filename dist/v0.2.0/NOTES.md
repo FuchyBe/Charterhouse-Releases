@@ -8,3 +8,4 @@
 - Mises à jour automatiques
 
 Installation : téléchargez **Charterhouse-win-Setup.exe** et lancez-le. L'exécutable n'est pas encore signé : Windows peut afficher un avertissement SmartScreen (« Informations complémentaires » puis « Exécuter quand même »).
+
