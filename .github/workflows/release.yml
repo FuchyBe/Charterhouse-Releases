@@ -26,7 +26,7 @@ jobs:
           tag_name: ${{ steps.v.outputs.tag }}
           name: Charterhouse ${{ steps.v.outputs.tag }}
           body_path: dist/${{ steps.v.outputs.tag }}/NOTES.md
-          prerelease: ${{ startsWith(github.ref_name, 'v0.') }}
+          prerelease: ${{ startsWith(steps.v.outputs.tag, 'v0.') }}
           files: |
             dist/${{ steps.v.outputs.tag }}/*.exe
             dist/${{ steps.v.outputs.tag }}/*.nupkg
