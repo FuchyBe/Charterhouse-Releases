@@ -1,0 +1,34 @@
+name: Bug
+description: Signaler un problème / Report a problem
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version de Charterhouse / Charterhouse version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: sim
+    attributes:
+      label: Simulateur / Simulator
+      options: [MSFS 2024, X-Plane 12]
+    validations:
+      required: true
+  - type: input
+    id: aircraft
+    attributes:
+      label: Avion et add-on / Aircraft and add-on
+  - type: textarea
+    id: what
+    attributes:
+      label: Ce qui s'est passé / What happened
+      description: Étapes pour reproduire, résultat attendu, résultat obtenu. / Steps to reproduce, expected and actual result.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Journal / Log
+      description: Joindre le fichier journal (Réglages > Aide > Exporter le journal). Aucune clé n'y figure. / Attach the log file; it contains no keys.
